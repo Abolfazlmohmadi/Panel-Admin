@@ -4,6 +4,7 @@ import Asid from "../../Components/Aside/Asid";
 import HeNameBa from "../../Components/HeaderNameAndBack/HeNameBa";
 import HeadSerch from "../../Components/HeaderSerching/HeadSerch";
 import Nemodarr from "../../Components/NmedarAmar/Nemodarr";
+import OrdersData from "../../Components/Table/Table";
 
 function Home() {
   return (
@@ -22,6 +23,9 @@ function Home() {
           </div>
           <div>
             <Nemodarr />
+          </div>
+          <div className="mb-5">
+            <OrdersData />
           </div>
         </div>
       </div>

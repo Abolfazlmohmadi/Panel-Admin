@@ -72,7 +72,6 @@ function SalesChart() {
           آمار فروش در ۷ روز گذشته
         </h2>
 
-        {/* Dropdown اختصاصی */}
         <Dropdown
           options={periodOptions}
           value={selectedPeriod}

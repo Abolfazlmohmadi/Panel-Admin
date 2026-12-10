@@ -1,6 +1,6 @@
 import React from "react";
 
-function HeNameBa() {
+function HeNameBa({ name, Panel }) {
   return (
     <div dir="rtl" className="w-full">
       <div className="relative overflow-hidden rounded-2xl bg-[#171730] flex items-center justify-between px-8 min-h-[150px]">
@@ -14,12 +14,11 @@ function HeNameBa() {
         {/* متن خوش‌آمدگویی */}
         <div className="relative z-10 text-right">
           <h2 className="text-2xl font-bold text-white leading-snug">
-            سلام ابولفضل جان <span className="inline-block">👋</span>
+            {name}
+            <span className="inline-block">👋</span>
           </h2>
 
-          <p className="mt-2 text-sm text-[#CBD5E1]">
-            به پنل مدیریت نوین استور خوش آمدید!
-          </p>
+          <p className="mt-2 text-sm text-[#CBD5E1]">{Panel}</p>
         </div>
 
         {/* تصویرسازی سه‌بعدی */}

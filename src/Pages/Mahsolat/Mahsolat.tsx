@@ -1,33 +1,43 @@
-import React, { useState } from 'react'
+
+import React, { useState } from "react";
+
 import Asid from "../../Components/Aside/Asid";
 import HeNameBa from "../../Components/HeaderNameAndBack/HeNameBa";
 import HeaderPa from "../../Components/HeaderPanel/HeaderPa";
 import Dropdown from "../../Components/NmedarAmar/Dropdown";
-import Table from "../../Components/Table/Dashbord";
+import Table from "../../Components/Table/Table";
 import ProductsData from "../../Data/Dasbord";
 
 import {
   Search,
-  LayoutGrid
+  LayoutGrid,
 } from "lucide-react";
 
 function Mahsolat() {
 
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const [products, setProducts] = useState(ProductsData);
+
+  // حذف محصول
+  const handleDelete = (id: number) => {
+    setProducts((prevProducts) =>
+      prevProducts.filter((item) => item.id !== id)
+    );
+  };
 
   // فیلتر محصولات
-  const Filter = ProductsData.filter((item) => {
+  const Filter = products.filter((item) => {
 
-    const matchSearch =
-      item.productName.includes(search.trim());
+    const matchSearch = item.productName
+      .toLowerCase()
+      .includes(search.trim().toLowerCase());
 
     const matchCategory =
       selectedCategory === "all" ||
       item.category === selectedCategory;
 
     return matchSearch && matchCategory;
-
   });
 
   // دسته‌بندی‌ها
@@ -52,7 +62,10 @@ function Mahsolat() {
         <HeaderPa />
 
         <div className="mt-10">
-          <HeNameBa />
+          <HeNameBa
+            name="محصولات"
+            Panel="داشبورد -- محصولات"
+          />
         </div>
 
         {/* Search And Filters */}
@@ -104,14 +117,51 @@ function Mahsolat() {
 
         </div>
 
-        {/* Table */}
-        <div>
-          <Table data={Filter} />
-        </div>
+        {/* Products Table */}
+        <Table
+          title="لیست محصولات"
+          showViewAll={false}
+          data={Filter}
+          getRowKey={(item) => item.id}
+          columns={[
+            {
+              header: "نام محصول",
+              render: (item) => item.productName,
+            },
+            {
+              header: "تعداد موجودی",
+              render: (item) => item.stock,
+            },
+            {
+              header: "دسته‌بندی",
+              render: (item) => item.category,
+            },
+            {
+              header: "قیمت",
+              render: (item) => (
+                <span>
+                  {item.price.toLocaleString("fa-IR")} تومان
+                </span>
+              ),
+            },
+            {
+              header: "عملیات",
+              render: (item) => (
+                <button
+                  type="button"
+                  onClick={() => handleDelete(item.id)}
+                  className="bg-red-500/15 text-red-400 px-3 py-2 rounded-lg hover:bg-red-500/25 transition"
+                >
+                  حذف
+                </button>
+              ),
+            },
+          ]}
+        />
 
       </div>
     </div>
-  )
+  );
 }
 
-export default Mahsolat
+export default Mahsolat;

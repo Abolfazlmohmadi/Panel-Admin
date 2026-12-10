@@ -1,71 +1,85 @@
 
-import React from 'react'
-import Tabli from "../../Data/Table"
+import type { ReactNode, Key } from "react";
 
-function Table() {
+type Column<T> = {
+  header: string;
+  render: (item: T) => ReactNode;
+};
+
+type TableProps<T> = {
+  title: string;
+  data: T[];
+  columns: Column<T>[];
+  getRowKey: (item: T) => Key;
+  showViewAll?: boolean;
+};
+
+function Table<T,>({
+  title,
+  data,
+  columns,
+  getRowKey,
+  showViewAll = true,
+}: TableProps<T>) {
+
+  const gridStyle = {
+    gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))`,
+  };
+
   return (
-    <div dir="rtl" className="bg-[#171B30] rounded-2xl border border-[#292D45] p-5 mt-10">
+    <div
+      dir="rtl"
+      className="bg-[#171B30] rounded-2xl border border-[#292D45] p-5 mt-10"
+    >
+      {/* عنوان جدول */}
+      <div className="flex justify-between items-center mb-5">
+        <p className="text-white font-bold text-2xl">
+          {title}
+        </p>
 
-      {/* Header */}
-      <div className='flex justify-between text-center items-center mb-5'>
-        <p className='text-white font-bold text-2xl'>آخرین سفارش ها</p>
-        <button className='p-2 rounded-xl w-[140px] bg-gradient-to-l from-purple-700 to-purple-600 text-white shadow-lg shadow-purple-900/30'>
-          مشاهده همه 
-        </button>
-      </div> 
-
-      {/* Table Header */}
-      <div className="grid grid-cols-5 text-gray-400 text-sm bg-[#1D2238] py-3 rounded-lg text-center">
-        <p>تاریخ</p>
-        <p>وضعیت</p>
-        <p>مبلغ</p>
-        <p>نام مشتری</p>
-        <p>شماره سفارش</p>
+        {showViewAll && (
+          <button
+            type="button"
+            className="p-2 rounded-xl w-[140px] bg-gradient-to-l from-purple-700 to-purple-600 text-white shadow-lg shadow-purple-900/30"
+          >
+            مشاهده همه
+          </button>
+        )}
       </div>
 
-      {/* Table Body */}
-      {Tabli.map((item) => (
+      {/* عنوان ستون‌ها */}
+      <div
+        style={gridStyle}
+        className="grid text-gray-400 text-sm bg-[#1D2238] py-3 rounded-lg text-center"
+      >
+        {columns.map((column, index) => (
+          <p key={index}>{column.header}</p>
+        ))}
+      </div>
+
+      {/* اطلاعات جدول */}
+      {data.map((item) => (
         <div
-          key={item.id}
-          className="grid grid-cols-5 items-center text-white text-sm text-center py-4 border-b border-[#292D45] last:border-0"
+          key={getRowKey(item)}
+          style={gridStyle}
+          className="grid items-center text-white text-sm text-center py-4 border-b border-[#292D45] last:border-0"
         >
-
-          <p className="text-gray-300">{item.date}</p>
-
-          <div className="flex items-center justify-center gap-2">
-            <span
-              className={`w-2.5 h-2.5 rounded-full ${
-                item.statusColor === "blue"
-                  ? "bg-blue-500"
-                  : item.statusColor === "green"
-                  ? "bg-emerald-500"
-                  : "bg-purple-500"
-              }`}
-            ></span>
-            <span
-              className={`${
-                item.statusColor === "blue"
-                  ? "text-blue-400"
-                  : item.statusColor === "green"
-                  ? "text-emerald-400"
-                  : "text-purple-400"
-              }`}
-            >
-              {item.status}
-            </span>
-          </div>
-
-          <p>{item.amount.toLocaleString("fa-IR")} تومان</p>
-
-          <p>{item.customer}</p>
-
-          <p>{item.orderNumber}</p>
-
+          {columns.map((column, index) => (
+            <div key={index}>
+              {column.render(item)}
+            </div>
+          ))}
         </div>
       ))}
 
+      {/* اطلاعات خالی */}
+      {data.length === 0 && (
+        <p className="text-gray-400 text-center py-8">
+          اطلاعاتی برای نمایش وجود ندارد.
+        </p>
+      )}
     </div>
-  )
+  );
 }
 
-export default Table
+export default Table;

@@ -64,7 +64,7 @@ function Mahsolat() {
         <div className="mt-10">
           <HeNameBa
             name="محصولات"
-            Panel="داشبورد -- محصولات"
+            Panel="محصولات"
           />
         </div>
 
@@ -150,7 +150,7 @@ function Mahsolat() {
                 <button
                   type="button"
                   onClick={() => handleDelete(item.id)}
-                  className="bg-red-500/15 text-red-400 px-3 py-2 rounded-lg hover:bg-red-500/25 transition"
+                  className="rounded-xl bg-purple-600/20 p-2.5 text-purple-400 transition hover:bg-purple-600/40 w-[60%] cursor-pointer"
                 >
                   حذف
                 </button>

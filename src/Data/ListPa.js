@@ -32,12 +32,6 @@ const menuItems = [
     path: "/admin/users",
   },
   {
-    id: 5,
-    title: "گزارش‌گیری",
-    icon: ChartNoAxesColumn,
-    path: "/admin/reports",
-  },
-  {
     id: 6,
     title: "تنظیمات",
     icon: Settings,

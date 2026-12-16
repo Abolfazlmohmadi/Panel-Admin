@@ -22,7 +22,7 @@ function Home() {
           <HeaderPa />
 
           <div className="mt-10">
-            <HeNameBa name="سلام ابولفضل جان" Panel="به پنل مدیریت خوش آمدید" />
+            <HeNameBa name="به پنل خوش اومدی" Panel="" />
           </div>
 
           <div>

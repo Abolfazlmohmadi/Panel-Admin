@@ -1,5 +1,7 @@
 
+import React, { useState } from "react";
 import type { ReactNode, Key } from "react";
+import Pagination from "./Pagination";
 
 type Column<T> = {
   header: string;
@@ -12,6 +14,7 @@ type TableProps<T> = {
   columns: Column<T>[];
   getRowKey: (item: T) => Key;
   showViewAll?: boolean;
+  pageSize?: number;
 };
 
 function Table<T,>({
@@ -20,7 +23,27 @@ function Table<T,>({
   columns,
   getRowKey,
   showViewAll = true,
+  pageSize = 5,
 }: TableProps<T>) {
+
+  // شماره صفحه فعلی
+  const [currentPage, setCurrentPage] = useState(1);
+
+  // تعداد کل صفحات
+  const totalPages = Math.ceil(data.length / pageSize);
+
+  // جلوگیری از قرار گرفتن در صفحه نامعتبر
+  const safeCurrentPage = Math.min(
+    currentPage,
+    Math.max(1, totalPages)
+  );
+
+  // شروع و پایان اطلاعات هر صفحه
+  const startIndex = (safeCurrentPage - 1) * pageSize;
+  const endIndex = startIndex + pageSize;
+
+  // اطلاعاتی که باید در صفحه فعلی نمایش داده شوند
+  const currentData = data.slice(startIndex, endIndex);
 
   const gridStyle = {
     gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))`,
@@ -58,7 +81,7 @@ function Table<T,>({
       </div>
 
       {/* اطلاعات جدول */}
-      {data.map((item) => (
+      {currentData.map((item) => (
         <div
           key={getRowKey(item)}
           style={gridStyle}
@@ -78,6 +101,14 @@ function Table<T,>({
           اطلاعاتی برای نمایش وجود ندارد.
         </p>
       )}
+
+      {/* Pagination */}
+      <Pagination
+        currentPage={safeCurrentPage}
+        totalPages={totalPages}
+        onPageChange={setCurrentPage}
+      />
+
     </div>
   );
 }

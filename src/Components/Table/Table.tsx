@@ -52,7 +52,7 @@ function Table<T,>({
   return (
     <div
       dir="rtl"
-      className="bg-[#171B30] rounded-2xl border border-[#292D45] p-5 mt-10"
+      className="bg-[#171B30] rounded-2xl border border-[#292D45] p-5 mt-10 mb-15"
     >
       {/* عنوان جدول */}
       <div className="flex justify-between items-center mb-5">

@@ -1,8 +1,6 @@
-
 import React, { useState } from "react";
 import {
   Eye,
-  Pencil,
   Trash2,
   Copy,
   CheckCircle2,
@@ -12,35 +10,46 @@ import {
 } from "lucide-react";
 
 import OrdersData from "../../Data/DataSef";
-import Pagination from "../../Components/Table/Pagination";
+import Pagination from "./Pagination";
+import ModalSef from "../Modal/ModalSef";
 
 function TableSef() {
   const pageSize = 5;
 
   const [currentPage, setCurrentPage] = useState(1);
+  const [selectedOrder, setSelectedOrder] = useState(null);
+  const [orders, setOrders] = useState(OrdersData);
 
-  const totalPages = Math.ceil(OrdersData.length / pageSize);
+  // حذف سفارش
+  const handleDelete = (id) => {
+    setOrders((prevOrders) => prevOrders.filter((order) => order.id !== id));
 
-  const safeCurrentPage = Math.min(
-    currentPage,
-    Math.max(1, totalPages)
-  );
+    if (selectedOrder?.id === id) {
+      setSelectedOrder(null);
+    }
+  };
+
+  // Pagination
+  const totalPages = Math.ceil(orders.length / pageSize);
+
+  const safeCurrentPage = Math.min(currentPage, Math.max(1, totalPages));
 
   const startIndex = (safeCurrentPage - 1) * pageSize;
   const endIndex = startIndex + pageSize;
 
-  const currentData = OrdersData.slice(startIndex, endIndex);
+  const currentData = orders.slice(startIndex, endIndex);
 
   return (
     <div
       dir="rtl"
-      className="bg-[#171B30] rounded-2xl border border-[#292D45] p-5 mt-10"
+      className="bg-[#171B30] rounded-2xl border border-[#292D45] p-5 mt-10 mb-15"
     >
+      {/* Modal */}
+      <ModalSef order={selectedOrder} onClose={() => setSelectedOrder(null)} />
+
       {/* عنوان جدول */}
       <div className="flex justify-between items-center mb-5">
-        <p className="text-white font-bold text-2xl">
-          سفارش ها
-        </p>
+        <p className="text-white font-bold text-2xl">سفارش ها</p>
 
         <button
           type="button"
@@ -67,19 +76,19 @@ function TableSef() {
           item.status === "تکمیل شده"
             ? CheckCircle2
             : item.status === "در حال ارسال"
-            ? Truck
-            : item.status === "در انتظار پرداخت"
-            ? Clock3
-            : XCircle;
+              ? Truck
+              : item.status === "در انتظار پرداخت"
+                ? Clock3
+                : XCircle;
 
         const statusStyle =
           item.status === "تکمیل شده"
             ? "bg-emerald-500/15 text-emerald-400"
             : item.status === "در حال ارسال"
-            ? "bg-blue-500/15 text-blue-400"
-            : item.status === "در انتظار پرداخت"
-            ? "bg-amber-500/15 text-amber-400"
-            : "bg-red-500/15 text-red-400";
+              ? "bg-blue-500/15 text-blue-400"
+              : item.status === "در انتظار پرداخت"
+                ? "bg-amber-500/15 text-amber-400"
+                : "bg-red-500/15 text-red-400";
 
         return (
           <div
@@ -88,13 +97,12 @@ function TableSef() {
           >
             {/* Order ID */}
             <div className="flex items-center justify-center gap-2">
-              <span className="font-medium text-gray-200">
-                #{item.orderId}
-              </span>
+              <span className="font-medium text-gray-200">#{item.orderId}</span>
 
               <button
                 type="button"
                 title="کپی شناسه"
+                onClick={() => navigator.clipboard.writeText(item.orderId)}
                 className="text-purple-500 hover:text-purple-300"
               >
                 <Copy size={17} />
@@ -136,24 +144,18 @@ function TableSef() {
             {/* Actions */}
             <div className="flex items-center justify-center gap-2">
               <button
+                onClick={() => setSelectedOrder(item)}
                 type="button"
                 title="مشاهده"
                 className="rounded-xl bg-purple-600/20 p-2.5 text-purple-400 transition hover:bg-purple-600/40"
               >
-                <Eye size={19} />
-              </button>
-
-              <button
-                type="button"
-                title="ویرایش"
-                className="rounded-xl bg-purple-600/20 p-2.5 text-purple-400 transition hover:bg-purple-600/40"
-              >
-                <Pencil size={19} />
+                <Eye size={18} />
               </button>
 
               <button
                 type="button"
                 title="حذف"
+                onClick={() => handleDelete(item.id)}
                 className="rounded-xl bg-red-500/15 p-2.5 text-red-400 transition hover:bg-red-500/30"
               >
                 <Trash2 size={19} />
@@ -164,18 +166,20 @@ function TableSef() {
       })}
 
       {/* اطلاعات خالی */}
-      {OrdersData.length === 0 && (
+      {orders.length === 0 && (
         <p className="text-gray-400 text-center py-8">
           اطلاعاتی برای نمایش وجود ندارد.
         </p>
       )}
 
       {/* Pagination */}
-      <Pagination
-        currentPage={safeCurrentPage}
-        totalPages={totalPages}
-        onPageChange={setCurrentPage}
-      />
+      {orders.length > 0 && (
+        <Pagination
+          currentPage={safeCurrentPage}
+          totalPages={totalPages}
+          onPageChange={setCurrentPage}
+        />
+      )}
     </div>
   );
 }

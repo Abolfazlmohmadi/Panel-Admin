@@ -16,7 +16,7 @@ function Home() {
         <div className="w-[85%] pl-3 pr-3">
           <HeaderPa />
           <div className="mt-10">
-            <HeNameBa  name={"سفارش ها "} Panel={"سفارش ها "}/>
+            <HeNameBa name={"سفارش ها "} Panel={"سفارش ها "} />
           </div>
           <div>
             <HeadSeSecend />

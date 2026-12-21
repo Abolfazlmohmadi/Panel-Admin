@@ -1,8 +1,5 @@
-
 import React from "react";
 import AmarWeb from "../../Data/DataSecend";
-
-type ColorType = "purple" | "green" | "orange" | "blue";
 
 function HeadSeSecend() {
   const colors = {
@@ -39,7 +36,7 @@ function HeadSeSecend() {
     >
       {AmarWeb.map((item) => {
         const Icon = item.icon;
-        const color = colors[item.color as ColorType] || colors.purple;
+        const color = colors[item.color] || colors.purple;
 
         const maxValue = Math.max(...item.chart);
         const minValue = Math.min(...item.chart);
@@ -48,6 +45,7 @@ function HeadSeSecend() {
         const points = item.chart
           .map((value, index) => {
             const x = (index / (item.chart.length - 1)) * 300;
+
             const y = 45 - ((value - minValue) / range) * 30;
 
             return `${x},${y}`;
@@ -67,15 +65,12 @@ function HeadSeSecend() {
 
             {/* اطلاعات کارت */}
             <div className="relative flex items-center justify-between gap-3">
-
-              {/* آیکون */}
               <div
                 className={`${color.iconBg} ${color.icon} flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl`}
               >
                 <Icon size={28} strokeWidth={2.3} />
               </div>
 
-              {/* عنوان و مقدار */}
               <div className="flex-1 text-right">
                 <h2 className="text-gray-400 text-sm font-medium">
                   {item.title}
@@ -104,11 +99,9 @@ function HeadSeSecend() {
                 />
 
                 {item.chart.map((value, index) => {
-                  const x =
-                    (index / (item.chart.length - 1)) * 300;
+                  const x = (index / (item.chart.length - 1)) * 300;
 
-                  const y =
-                    45 - ((value - minValue) / range) * 30;
+                  const y = 45 - ((value - minValue) / range) * 30;
 
                   return (
                     <circle

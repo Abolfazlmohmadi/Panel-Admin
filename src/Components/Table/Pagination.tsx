@@ -40,7 +40,7 @@ function Pagination({
   return (
     <>
       {totalPages > 1 && (
-        <div className="flex justify-center items-center gap-2 mt-7 flex-wrap">
+        <div className="flex justify-center items-center gap-2 mt-7 flex-wrap mb-5">
 
           <button
             type="button"

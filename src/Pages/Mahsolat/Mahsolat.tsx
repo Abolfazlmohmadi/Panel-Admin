@@ -69,7 +69,7 @@ function Mahsolat() {
         </div>
 
         {/* Search And Filters */}
-        <div className="mt-8 flex items-center justify-between gap-4">
+        <div className="mt-8 flex items-center justify-between gap-4 mb-5">
 
           <div className="flex items-center gap-3">
 

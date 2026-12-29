@@ -3,7 +3,6 @@ import HeaderPa from "../../Components/HeaderPanel/HeaderPa";
 import Asid from "../../Components/Aside/Asid";
 import HeNameBa from "../../Components/HeaderNameAndBack/HeNameBa";
 import HeadSeSecend from "../../Components/HeaderSerching/HeadSeSecend";
-import Nemodarr from "../../Components/NmedarAmar/Nemodarr";
 import Table from "../../Components/Table/TableSef";
 
 function Home() {

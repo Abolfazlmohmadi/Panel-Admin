@@ -2,10 +2,18 @@ import React from "react";
 import menuItems from "../../Data/ListPa";
 import { NavLink } from "react-router";
 import { LogOut } from "lucide-react";
+import { Toaster } from "sonner";
+import DevToast from "../../Components/DevToast/DevToast";
 
 function Asid() {
   return (
     <>
+      <Toaster
+        position="top-right"
+        theme="dark"
+        closeButton={false}
+        richColors={false}
+      />
       <div className="p-2 fixed">
         <p className="text-white text-2xl font-bold mt-8 text-center">
           پنل مدیریت
@@ -40,7 +48,7 @@ function Asid() {
         <div className="w-full">
           <button className="flex w-full gap-4 text-white mt-6 bg-[#1A1A37] rounded-xl p-3">
             <LogOut />
-            <p>خروج از حساب کاربری</p>
+            <p onClick={DevToast}>خروج از حساب کاربری</p>
           </button>
         </div>
       </div>
